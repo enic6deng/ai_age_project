@@ -1,0 +1,112 @@
+{
+  "11": {
+    "inputs": {
+      "multi_line_prompt": "[S1] 轻喘像风掠过耳畔，\n[S2] 你靠近时，连呼吸都慢了半拍。\n[S1] 指尖在我锁骨上游移，aaa\n[S2] 仿佛试探一扇未曾开启的门。\n"
+    },
+    "class_type": "MultiLinePromptIndex",
+    "_meta": {
+      "title": "Multi Line Text"
+    }
+  },
+  "46": {
+    "inputs": {
+      "audio": "test.wav",
+      "audioUI": ""
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "LoadAudio"
+    }
+  },
+  "55": {
+    "inputs": {
+      "audio": "xiaoqinha.MP3",
+      "audioUI": ""
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "LoadAudio"
+    }
+  },
+  "58": {
+    "inputs": {
+      "top_k": 30,
+      "top_p": 0.8,
+      "temperature": 0.8,
+      "num_beams": 3,
+      "max_mel_tokens": 1500,
+      "max_text_tokens_per_sentence": 120,
+      "custom_cuda_kernel": false,
+      "deepspeed": true,
+      "unload_model": true,
+      "emo_alpha": 1,
+      "emo_vector": "",
+      "use_emo_text": false,
+      "emo_text": "",
+      "use_random": false,
+      "emo_alpha_s2": 1,
+      "emo_vector_s2": "",
+      "use_emo_text_s2": false,
+      "emo_text_s2": "",
+      "use_random_s2": false,
+      "audio": [
+        "64",
+        0
+      ],
+      "text": [
+        "11",
+        0
+      ],
+      "dialogue_audio_s2": [
+        "65",
+        0
+      ]
+    },
+    "class_type": "IndexTTS2Run",
+    "_meta": {
+      "title": "IndexTTS2 Run"
+    }
+  },
+  "59": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "audioUI": "",
+      "audio": [
+        "58",
+        0
+      ]
+    },
+    "class_type": "SaveAudio",
+    "_meta": {
+      "title": "保存音频"
+    }
+  },
+  "64": {
+    "inputs": {
+      "start_index": 0,
+      "duration": 12,
+      "audio": [
+        "46",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "修剪音频时长"
+    }
+  },
+  "65": {
+    "inputs": {
+      "start_index": 0,
+      "duration": 12,
+      "audio": [
+        "55",
+        0
+      ]
+    },
+    "class_type": "TrimAudioDuration",
+    "_meta": {
+      "title": "修剪音频时长"
+    }
+  }
+}
