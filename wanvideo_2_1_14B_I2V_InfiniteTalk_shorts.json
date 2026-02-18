@@ -36,7 +36,7 @@
   },
   "125": {
     "inputs": {
-      "audio": "age_10.mp3",
+      "audio": "b_boy_001_旁白.MP3",
       "audioUI": ""
     },
     "class_type": "LoadAudio",
@@ -47,9 +47,9 @@
   "128": {
     "inputs": {
       "steps": 4,
-      "cfg": 1.0000000000000002,
-      "shift": 11.000000000000002,
-      "seed": 514634658837841,
+      "cfg": 1,
+      "shift": 11,
+      "seed": 793017624655294,
       "force_offload": true,
       "scheduler": "dpm++_sde",
       "riflex_freq_index": 0,
@@ -338,7 +338,7 @@
   },
   "284": {
     "inputs": {
-      "image": "nurse_00467.png"
+      "image": "ComfyUI_00032_ (5).png"
     },
     "class_type": "LoadImage",
     "_meta": {
@@ -359,7 +359,7 @@
   },
   "293": {
     "inputs": {
-      "preview": "",
+      "preview": "58",
       "previewMode": null,
       "source": [
         "194",
@@ -422,7 +422,7 @@
   "311": {
     "inputs": {
       "lora": "infinite_talk\\Wan2.1-Fun-14B-InP-HPS2.1_reward_lora_comfy.safetensors",
-      "strength": 0.5000000000000001,
+      "strength": 0.5,
       "low_mem_load": false,
       "merge_loras": false,
       "prev_lora": [
@@ -437,7 +437,7 @@
   },
   "312": {
     "inputs": {
-      "start_index": 20,
+      "start_index": 0,
       "duration": 5,
       "audio": [
         "125",

@@ -1,0 +1,16 @@
+[config]
+url = http://example.com
+user = admin
+timeout = 30
+
+[database]
+host = localhost
+port = 5432
+
+[beauty2_conf]
+prompt_file = D:\data_center\video_out\auto_doing\115905\prompt.txt
+png_file_path = D:\data_center\video_out\auto_doing\115905
+workflow_template_file = D:\data_center\ai_age_project\\video_wan2_2_14B_i2v_comm.json
+comfyui_input_dir = D:\data_center\ComfyUI_windows_portable_5060ti\ComfyUI\input
+video_type = age_kiss
+file_no_init = 0

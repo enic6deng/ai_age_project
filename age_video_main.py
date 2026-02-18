@@ -43,7 +43,7 @@ def get_file_list(do_file_dir, input_file_list):
 
 
 
-def queue_prompt_file(workflow_json_str, prompt_it, file_no, Character, Attire, png_it, film_no, img_type):
+def queue_prompt_file(workflow_json_str, prompt_it, file_no, Character, Attire, png_it, film_no, img_type, duration_shot):
     logging.info('queue_prompt_file is beging,  file_no:%s',  file_no )
     #print('queue_prompt_file is beging,  workflow_json_str:{}'.format( workflow_json_str) )
     prompt = json.loads(workflow_json_str)
@@ -52,6 +52,9 @@ def queue_prompt_file(workflow_json_str, prompt_it, file_no, Character, Attire, 
  
     prompt_detail_str = prompt_it
     print(prompt_detail_str)
+    if duration_shot == '10s':
+        prompt["89"]["inputs"]["text"] = prompt_detail_str
+
     prompt["6"]["inputs"]["text"] = prompt_detail_str
     prompt["62"]["inputs"]["image"] = png_it
 
@@ -62,6 +65,8 @@ def queue_prompt_file(workflow_json_str, prompt_it, file_no, Character, Attire, 
     task_id = png_it.split('_')[1]
     file_prefix = png_it.split('_')[1] +'_'+ film_no
     prompt["79"]["inputs"]["filename_prefix"] = task_id + '\\' + 'b_' + file_prefix
+    if duration_shot == '10s':
+        prompt["86"]["inputs"]["filename_prefix"] = task_id + '\\' + 'b_' + file_prefix
     logging.info('file_prefix: %s', file_prefix)
     #logging.info('prompt..: %s', prompt)
     p = {"prompt": prompt}
@@ -124,9 +129,12 @@ def craete_pics(Character, Attire, prompt_list, workflow_template_file, input_fi
             img_type = 0
             if height > width :
                 img_type = 1
-            logging.info('file_name:%s,   prompt no: %s, file_no:%s, width:%d, heght:%d ', file1, prompt_no, file_no, width, height)
+            duration_shot = '5s'
+            if workflow_template_file.find("video_wan2_2_14B_i2v_comm_2v.json") >= 0:
+                duration_shot = '10s'            
+            logging.info('file_name:%s,   prompt no: %s, file_no:%s, width:%d, heght:%d ,duration_shot:%s', file1, prompt_no, file_no, width, height, duration_shot)
             prompt_it = prompt_list[prompt_no - file_no_init]
-            queue_prompt_file(workflow_json_str, prompt_it, file_no, Character, Attire, png_it, film_no, img_type)
+            queue_prompt_file(workflow_json_str, prompt_it, file_no, Character, Attire, png_it, film_no, img_type, duration_shot)
             file_no += 1
 
         # for prompt_it in prompt_list:

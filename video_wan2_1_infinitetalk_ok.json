@@ -24,7 +24,7 @@
   },
   "16": {
     "inputs": {
-      "clip_name": "wan_ssd\\umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+      "clip_name": "wan_src\\umt5_xxl_fp8_e4m3fn_scaled.safetensors",
       "type": "wan",
       "device": "default"
     },
@@ -47,7 +47,7 @@
   },
   "24": {
     "inputs": {
-      "audio": "b004_a.MP3",
+      "audio": "b_girl_003_女主2_骚气.MP3",
       "audioUI": ""
     },
     "class_type": "LoadAudio",
@@ -91,7 +91,7 @@
   },
   "32": {
     "inputs": {
-      "image": "clipspace/clipspace-painted-masked-1770048064187.png [input]"
+      "image": "clipspace/clipspace-painted-masked-1770090162220.png [input]"
     },
     "class_type": "LoadImage",
     "_meta": {
@@ -114,7 +114,7 @@
   },
   "90": {
     "inputs": {
-      "audio": "b004_b.MP3",
+      "audio": "b_boy_002_男主.MP3",
       "audioUI": ""
     },
     "class_type": "LoadAudio",
@@ -355,13 +355,37 @@
   },
   "137": {
     "inputs": {
-      "image": "clipspace/clipspace-painted-masked-1770048106387.png [input]"
+      "image": "clipspace/clipspace-painted-masked-1770090177338.png [input]"
     },
     "class_type": "LoadImage",
     "_meta": {
       "title": "加载图像"
     }
   },
+  "1111": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "b_34171538_01_mask.png" }
+  },
+  "1112": {
+    "class_type": "LoadImage",
+    "inputs": { "image": "b_34171538_02_mask.png" }
+  },
+
+  "1113": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [ "1111", 0 ],
+      "channel": "red"
+    }
+  },
+  "1114": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "image": [ "1112", 0 ],
+      "channel": "red"
+    }
+  },
+
   "138": {
     "inputs": {
       "fps": 25,
@@ -401,6 +425,7 @@
       "filename_prefix": "video/ComfyUI",
       "format": "mp4",
       "codec": "h264",
+      "video-preview": "",
       "video": [
         "140",
         0
@@ -429,21 +454,7 @@
       "title": "Height"
     }
   },
-  "162": {
-    "inputs": {
-      "filename_prefix": "video/ComfyUI",
-      "format": "auto",
-      "codec": "auto",
-      "video": [
-        "138",
-        0
-      ]
-    },
-    "class_type": "SaveVideo",
-    "_meta": {
-      "title": "保存视频"
-    }
-  },
+
   "145:108": {
     "inputs": {
       "sampler_name": "euler"
@@ -491,7 +502,7 @@
   },
   "145:106": {
     "inputs": {
-      "noise_seed": 653669995670606
+      "noise_seed": 1110496233242227
     },
     "class_type": "RandomNoise",
     "_meta": {
@@ -573,7 +584,7 @@
   },
   "146:106": {
     "inputs": {
-      "noise_seed": 1047361379009138
+      "noise_seed": 428998480083955
     },
     "class_type": "RandomNoise",
     "_meta": {

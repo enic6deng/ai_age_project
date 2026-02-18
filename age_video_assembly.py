@@ -16,11 +16,6 @@ import subprocess
 import logging
 
 
-
-
-
-
-
 AGE_VIDEO_PROJECT = "D:\\data_center\\ai_age_project"
 
 sys.path.append(AGE_VIDEO_PROJECT)
@@ -140,11 +135,13 @@ if __name__ == "__main__":
     output_dir = cf.get('beauty2_assembly_conf', 'output_dir')
     video_type = cf.get('beauty2_assembly_conf', 'video_type')
     vid_num_of_film = cf.get('beauty2_assembly_conf', 'vid_num_of_film')
+    assembly_mode = cf.get('beauty2_assembly_conf', 'assembly_mode')
     logging.info('system config: video_input_dir :%s', video_input_dir)
     logging.info('system config: audio_input_dir :%s', audio_input_dir)
     logging.info('system config: output_dir :%s', output_dir)
     logging.info('system config: video_type :%s', video_type)
     logging.info('system config: vid_num_of_film :%s', vid_num_of_film)
+    logging.info('system config: assembly_mode :%s', assembly_mode)
     
     total_mp4_file_list = []
     get_all_mp4_file(video_input_dir, audio_input_dir, video_type, output_dir, total_mp4_file_list)

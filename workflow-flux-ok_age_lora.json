@@ -102,7 +102,7 @@
   "17": {
     "inputs": {
       "scheduler": "sgm_uniform",
-      "steps": 20,
+      "steps": 25,
       "denoise": 1,
       "model": [
         "61",
@@ -165,7 +165,7 @@
         1
       ],
       "model": [
-        "121",
+        "113",
         0
       ]
     },
@@ -186,6 +186,33 @@
     "class_type": "CR SDXL Aspect Ratio",
     "_meta": {
       "title": "🔳 CR SDXL Aspect Ratio"
+    }
+  },
+  "113": {
+    "inputs": {
+      "rel_l1_thresh": 0.4000000000000001,
+      "cache_device": "offload_device",
+      "wan_coefficients": "disabled",
+      "model": [
+        "115",
+        0
+      ]
+    },
+    "class_type": "ApplyTeaCachePatch",
+    "_meta": {
+      "title": "ApplyTeaCachePatch"
+    }
+  },
+  "115": {
+    "inputs": {
+      "model": [
+        "121",
+        0
+      ]
+    },
+    "class_type": "FluxForwardOverrider",
+    "_meta": {
+      "title": "FluxForwardOverrider"
     }
   },
   "116": {
